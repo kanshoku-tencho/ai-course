@@ -913,6 +913,31 @@ details.ext p { margin: 8px 0 2px; font-size: 14.5px; line-height: 1.7; color: v
 .desk-arrow { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; font-size: 14px; line-height: 1.5; color: var(--ink-500); }
 .desk-arrow b { font-family: var(--display); font-size: 34px; color: var(--coral); line-height: 1; }
 @media (max-width: 760px) { .desk { grid-template-columns: 1fr; } .desk-arrow b { transform: rotate(90deg); } }
+
+/* real screenshots: Projects / Artifact */
+.shotgrid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 22px; align-items: stretch; }
+.shot2 { margin: 0; background: var(--cream); border-radius: 22px; padding: 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.shot2-img { flex: 1 1 0; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.shot2 img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px; background: var(--white); box-shadow: 0 4px 16px rgba(29,57,117,.12); animation: popIn 320ms cubic-bezier(.2,.7,.2,1); }
+.shot2 figcaption { font-size: 14px; line-height: 1.55; color: var(--ink-500); text-align: center; }
+.tpicks { display: flex; flex-direction: column; gap: 10px; }
+.tpicks::before { content: "點選項目，切換截圖"; font-size: 13px; color: var(--ink-500); }
+.tpick { text-align: left; display: flex; gap: 14px; align-items: flex-start; background: var(--cream); border: 2px solid transparent; border-radius: 20px; padding: 14px 18px; transition: border-color 200ms, background 200ms; }
+.tpick:hover { border-color: var(--navy-200); }
+.tpick .trait-no { flex: none; width: 34px; height: 34px; font-size: 16px; }
+.tpick b { display: block; font-family: var(--display); font-size: 19px; color: var(--navy); }
+.tpick small { display: block; margin-top: 2px; font-size: 15px; line-height: 1.6; color: var(--ink); }
+.tpick.on { background: var(--white); border-color: var(--navy); }
+.tpick.on .trait-no { background: var(--coral); color: var(--navy); }
+.shot2-img a { display: contents; cursor: zoom-in; }
+.canvas .shotgrid { height: 380px; }
+.canvas .shotgrid + .tip-line { margin-top: 12px; }
+@media (max-width: 760px) {
+  .shotgrid { grid-template-columns: 1fr; }
+  .canvas .shotgrid { height: auto; }
+  .shot2-img { flex: none; overflow: visible; }
+  .shot2 img { width: 100%; height: auto; max-height: none; }
+}
 </style>
 </head>
 <body>
@@ -1099,11 +1124,7 @@ details.ext p { margin: 8px 0 2px; font-size: 14.5px; line-height: 1.7; color: v
     <div class="unit-title"><h2>Projects：集中同一個主題的工作</h2><p>如果同一個題目會持續討論，可以把相關背景、參考資料與共用要求整理到 Project 裡，方便後續任務使用，減少每次重新交代的內容。</p></div>
   </header>
   <div class="stage">
-    <div class="traits3">
-      <div class="trait"><span class="trait-no">1</span><h3>專案資料</h3><p class="trait-fact">保存會反覆參考的背景與文件。</p></div>
-      <div class="trait"><span class="trait-no">2</span><h3>專案指令</h3><p class="trait-fact">說明在這個專案中固定要遵守的做法與要求。</p></div>
-      <div class="trait"><span class="trait-no">3</span><h3>任務對話</h3><p class="trait-fact">提出這次的需求，提供本次要處理的資料。</p></div>
-    </div>
+    <div class="shotgrid" id="shots6a"></div>
     <p class="tip-line"><b>提醒｜</b>資料與規則改變時，要同步更新。放進 Project 不代表 AI 每次都能正確使用，重要要求和產出仍需要確認。</p>
   </div>
 </article>
@@ -1115,11 +1136,7 @@ details.ext p { margin: 8px 0 2px; font-size: 14.5px; line-height: 1.7; color: v
     <div class="unit-title"><h2>Artifact：獨立查看與修改成果</h2><p>當成果需要反覆查看或修改，可以請 Claude 整理成 Artifact。它可以是文件、網頁或其他內容，方便在對話之外單獨查看，也能依功能提供的方式分享或匯出。</p></div>
   </header>
   <div class="stage">
-    <div class="traits3">
-      <div class="trait"><span class="trait-no">1</span><h3>查看內容</h3><p class="trait-fact">在對話之外單獨打開，不必在聊天紀錄裡翻找。</p></div>
-      <div class="trait"><span class="trait-no">2</span><h3>持續修改</h3><p class="trait-fact">內容需要調整時，可以在同一份成果上繼續修改。</p></div>
-      <div class="trait"><span class="trait-no">3</span><h3>分享成果</h3><p class="trait-fact">依功能提供的方式分享或匯出，交給需要查看的人。</p></div>
-    </div>
+    <div class="shotgrid" id="shots6b"></div>
     <p class="tip-line"><b>與課程的連結｜</b>在這堂課，可以用 Artifact 整理提示詞與練習成果，方便自己回顧，也方便 Mentor 查看。</p>
   </div>
 </article>
@@ -1176,6 +1193,47 @@ details.ext p { margin: 8px 0 2px; font-size: 14.5px; line-height: 1.7; color: v
     { t: "去年活動介紹：「時間 6/15，名額 20 人。」", a: "data", e: "這是舊活動的內容，不能直接當成今年的資訊。" },
     { t: "只參考去年介紹的段落結構，日期與名額以今年資料為準。", a: "ins", e: "這句指定參考範圍，也限制不能沿用舊資訊。" }
   ];
+  /* 06: real screenshots, one per item */
+  var SHOTS = {
+    shots6a: [
+      { h: "專案資料", t: "保存會反覆參考的背景與文件。", img: "img/p6a-1-files.jpg",
+        cap: "專案頁右側的「檔案」，放店內基本資料這類會反覆參考的內容。" },
+      { h: "專案指令", t: "說明在這個專案中固定要遵守的做法與要求。", img: "img/p6a-2-instructions.jpg",
+        cap: "「指示」寫下固定的要求，例如讀者是誰、週報分成哪三段。" },
+      { h: "任務對話", t: "提出這次的需求，提供本次要處理的資料。", img: "img/p6a-3-chat.jpg",
+        cap: "在專案裡開對話，只貼這週的數字；Claude 會先讀取專案資料。" }
+    ],
+    shots6b: [
+      { h: "查看內容", t: "在對話之外單獨打開，不必在聊天紀錄裡翻找。", img: "img/p6b-1-view.jpg",
+        cap: "左邊是對話，右邊單獨打開週報，可以一邊看一邊討論。" },
+      { h: "持續修改", t: "內容需要調整時，可以在同一份成果上繼續修改。", img: "img/p6b-2-edit.jpg",
+        cap: "可以直接修改文字，或在對話中請 Claude 調整同一份週報。" },
+      { h: "分享成果", t: "依功能提供的方式分享或匯出，交給需要查看的人。", img: "img/p6b-3-share.jpg",
+        cap: "從「分享」設定誰可以查看，或匯出成其他格式。" }
+    ]
+  };
+  var shotOn = {};
+  function renderShots(id) {
+    var w = $(id), list = SHOTS[id], cur = shotOn[id] || 0, s = list[cur];
+    w.innerHTML = "";
+    var fig = el("figure", "shot2"), box = el("div", "shot2-img"), img = el("img");
+    img.src = s.img; img.alt = s.h + "的截圖：" + s.cap;
+    var a = el("a"); a.href = s.img; a.target = "_blank"; a.rel = "noopener"; a.title = "點擊開啟原圖";
+    a.appendChild(img); box.appendChild(a); fig.appendChild(box); fig.appendChild(el("figcaption", null, s.cap + "（點圖可放大）"));
+    var col = el("div", "tpicks");
+    list.forEach(function (it, i) {
+      var b = el("button", "tpick" + (i === cur ? " on" : ""));
+      b.type = "button"; b.setAttribute("aria-pressed", i === cur ? "true" : "false");
+      b.appendChild(el("span", "trait-no", String(i + 1)));
+      var tx = el("span"); tx.appendChild(el("b", null, it.h)); tx.appendChild(el("small", null, it.t));
+      b.appendChild(tx);
+      b.addEventListener("click", function () { shotOn[id] = i; renderShots(id); });
+      col.appendChild(b);
+    });
+    w.appendChild(fig); w.appendChild(col);
+  }
+  Object.keys(SHOTS).forEach(renderShots);
+
   var NAME = { data: "資料", ins: "指令" };
   var pick4 = {};
   function render4() {
