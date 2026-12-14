@@ -914,7 +914,7 @@ details.ext p { margin: 8px 0 2px; font-size: 14.5px; line-height: 1.7; color: v
 .desk-arrow b { font-family: var(--display); font-size: 34px; color: var(--coral); line-height: 1; }
 @media (max-width: 760px) { .desk { grid-template-columns: 1fr; } .desk-arrow b { transform: rotate(90deg); } }
 
-/* real screenshots: Projects / Artifact */
+/* real screenshots: Projects */
 .shotgrid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 22px; align-items: stretch; }
 .shot2 { margin: 0; background: var(--cream); border-radius: 22px; padding: 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .shot2-img { flex: 1 1 0; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
@@ -938,6 +938,26 @@ details.ext p { margin: 8px 0 2px; font-size: 14.5px; line-height: 1.7; color: v
   .shot2-img { flex: none; overflow: visible; }
   .shot2 img { width: 100%; height: auto; max-height: none; }
 }
+/* 06b steps / 06c interface */
+.steps4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.steps4 .trait { padding: 18px 18px; gap: 8px; }
+.steps4 .trait h3 { font-size: 20px; }
+.steps4 .trait-fact { font-size: 15.5px; line-height: 1.7; }
+.where { margin: 0; background: var(--white); border-radius: 14px; padding: 8px 12px; font-size: 14px; line-height: 1.55; color: var(--ink); }
+.where span { display: block; font-family: var(--display); font-weight: 700; font-size: 12.5px; color: var(--coral-600); }
+.ui2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.ui-col { padding: 16px 18px; gap: 10px; }
+.ui-col h3 { font-size: 19px; }
+.ui-body { display: grid; grid-template-columns: 220px 1fr; gap: 14px; align-items: start; }
+.ui-body img { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 2px 10px rgba(29,57,117,.08); }
+.ui-col .mini3 { gap: 6px; }
+.ui-col .mini3 div { padding: 6px 12px; font-size: 14px; line-height: 1.55; }
+.ui-col .mini3 b { margin-right: 6px; font-size: 14.5px; }
+@media (max-width: 760px) {
+  .steps4, .ui2 { grid-template-columns: 1fr; }
+  .ui-body { grid-template-columns: 1fr; }
+  .ui-body img { max-width: 360px; }
+}
 </style>
 </head>
 <body>
@@ -945,7 +965,7 @@ details.ext p { margin: 8px 0 2px; font-size: 14.5px; line-height: 1.7; color: v
 <nav class="bar" aria-label="頁面切換">
   <button class="brand" id="homeBtn" title="回到標題頁">完食｜Kanshoku</button>
   <div class="toc" id="toc">
-    <a href="#c1a" data-c="1">1 概念</a><a href="#c2" data-c="2">2 提示詞</a><a href="#c3" data-c="3">3 IPO 與 RTCF</a><a href="#c4a" data-c="4">4 資料與指令</a><a href="#c5a" data-c="5">5 檢查結果</a><a href="#c6a" data-c="6">6 Projects 與 Artifact</a>
+    <a href="#c1a" data-c="1">1 概念</a><a href="#c2" data-c="2">2 提示詞</a><a href="#c3" data-c="3">3 IPO 與 RTCF</a><a href="#c4a" data-c="4">4 資料與指令</a><a href="#c5a" data-c="5">5 檢查結果</a><a href="#c6a" data-c="6">6 Projects</a>
   </div>
   <div class="prog"><span id="progText">已完成或瀏覽 0 / 6</span><div class="prog-bar"><div class="prog-fill" id="progFill"></div></div></div>
   <div class="pnav"><button class="pbtn" id="prevBtn" aria-label="上一頁">←</button><span class="pno" id="pageNo"></span><button class="pbtn primary" id="nextBtn">下一頁 →</button></div>
@@ -1120,7 +1140,7 @@ details.ext p { margin: 8px 0 2px; font-size: 14.5px; line-height: 1.7; color: v
 <!-- 06a -->
 <article class="unit" id="c6a" data-c="6">
   <header class="unit-head">
-    <div class="unit-meta"><span class="unit-num">06｜Projects 與 Artifact</span><span class="unit-tag">觀念</span><span class="unit-done">已瀏覽</span><span class="unit-step">1 / 3</span></div>
+    <div class="unit-meta"><span class="unit-num">06｜Projects</span><span class="unit-tag">觀念</span><span class="unit-done">已瀏覽</span><span class="unit-step">1 / 3</span></div>
     <div class="unit-title"><h2>Projects：集中同一個主題的工作</h2><p>如果同一個題目會持續討論，可以把相關背景、參考資料與共用要求整理到 Project 裡，方便後續任務使用，減少每次重新交代的內容。</p></div>
   </header>
   <div class="stage">
@@ -1132,31 +1152,53 @@ details.ext p { margin: 8px 0 2px; font-size: 14.5px; line-height: 1.7; color: v
 <!-- 06b -->
 <article class="unit" id="c6b" data-c="6">
   <header class="unit-head">
-    <div class="unit-meta"><span class="unit-num">06｜Projects 與 Artifact</span><span class="unit-tag">觀念</span><span class="unit-done">已瀏覽</span><span class="unit-step">2 / 3</span></div>
-    <div class="unit-title"><h2>Artifact：獨立查看與修改成果</h2><p>當成果需要反覆查看或修改，可以請 Claude 整理成 Artifact。它可以是文件、網頁或其他內容，方便在對話之外單獨查看，也能依功能提供的方式分享或匯出。</p></div>
+    <div class="unit-meta"><span class="unit-num">06｜Projects</span><span class="unit-tag prac">實作</span><span class="unit-done">已瀏覽</span><span class="unit-step">2 / 3</span></div>
+    <div class="unit-title"><h2>建立 Project 的四個步驟</h2><p>把今天整理好的專案背景、目標與第一版指令放進 Project，之後處理同一個題目時，就不必每次重新交代。</p></div>
   </header>
   <div class="stage">
-    <div class="shotgrid" id="shots6b"></div>
-    <p class="tip-line"><b>與課程的連結｜</b>在這堂課，可以用 Artifact 整理提示詞與練習成果，方便自己回顧，也方便 Mentor 查看。</p>
+    <div class="steps4">
+      <div class="trait"><span class="trait-no">1</span><h3>命名</h3><p class="trait-fact">用自己的專案題目取名，方便日後辨識。</p><p class="where"><span>在哪裡</span>建立專案時的「您正在進行什麼工作？」</p></div>
+      <div class="trait"><span class="trait-no">2</span><h3>放入專案資料</h3><p class="trait-fact">加入和專案相關的背景資料，以及今天訂好的目標。</p><p class="where"><span>在哪裡</span>專案頁的「檔案」，或建立時的「背景資訊」</p></div>
+      <div class="trait"><span class="trait-no">3</span><h3>設定專案指示</h3><p class="trait-fact">把今天完成的第一版指令，放進專案的自訂指令。</p><p class="where"><span>在哪裡</span>專案頁的「指示」</p></div>
+      <div class="trait"><span class="trait-no">4</span><h3>開新對話使用</h3><p class="trait-fact">之後在同一個專案開新對話，提供這次要處理的資料，再對照目標檢查結果。</p><p class="where"><span>在哪裡</span>專案頁上方的輸入框</p></div>
+    </div>
+    <p class="tip-line"><b>提醒｜</b>第一版指令不必一次寫到完美。用過幾次後，把需要補充的要求改進「指示」，下一段對話就會用新版本。</p>
   </div>
 </article>
 
 <!-- 06c -->
 <article class="unit" id="c6c" data-c="6">
   <header class="unit-head">
-    <div class="unit-meta"><span class="unit-num">06｜Projects 與 Artifact</span><span class="unit-tag">觀念</span><span class="unit-done">已瀏覽</span><span class="unit-step">3 / 3</span></div>
-    <div class="unit-title"><h2>Projects 與 Artifact 的差別</h2><p>兩者可以搭配使用，也不是一定要先建立 Project 才能製作 Artifact。</p></div>
+    <div class="unit-meta"><span class="unit-num">06｜Projects</span><span class="unit-tag">觀念</span><span class="unit-done">已瀏覽</span><span class="unit-step">3 / 3</span></div>
+    <div class="unit-title"><h2>認識 Project 的介面</h2><p>建立專案時會先看到一個設定視窗；建立之後，專案頁右側還有幾個可以設定的項目。</p></div>
   </header>
   <div class="stage">
-    <table class="cmp-tbl">
-      <thead><tr><th></th><th>Projects</th><th>Artifact</th></tr></thead>
-      <tbody>
-        <tr><td>主要用途</td><td>組織同一主題的工作與背景資訊。</td><td>呈現可以獨立查看與修改的成果。</td></tr>
-        <tr><td>放什麼</td><td>參考資料、共用指令與相關任務。</td><td>整理好的文件、頁面或其他產出。</td></tr>
-        <tr><td>何時使用</td><td>同一個主題會持續處理時。</td><td>內容需要反覆查看、修改或交付時。</td></tr>
-      </tbody>
-    </table>
-    <div class="takeaway show">用 Projects 整理工作背景，用 Artifact 整理成果。</div>
+    <div class="ui2">
+      <div class="cc ui-col">
+        <h3>建立專案時</h3>
+        <div class="ui-body">
+          <img src="img/p6c-create.jpg" alt="建立專案視窗：包含專案名稱、目標與選填的背景資訊欄位">
+          <div class="mini3">
+            <div><b>您正在進行什麼工作？</b>專案名稱。用自己的專案題目取名。</div>
+            <div><b>您想達成什麼目標？</b>專案說明。寫下這個專案要完成什麼，例如今天訂好的目標。</div>
+            <div><b>背景資訊（選填）</b>建立時先放入專案的背景資料，之後也能到「檔案」補充。</div>
+          </div>
+        </div>
+      </div>
+      <div class="cc ui-col">
+        <h3>專案頁右側<small>免費版與付費版看到的項目可能不同</small></h3>
+        <div class="ui-body">
+          <img src="img/p6c-panel.jpg" alt="專案頁右側面板：指示、檔案、記憶、已排程、資料夾">
+          <div class="mini3">
+            <div><b>指示</b>這個專案固定要遵守的要求，專案裡每段對話都會套用。</div>
+            <div><b>檔案</b>專案的背景資料與參考文件，對話時 Claude 會參考。</div>
+            <div><b>記憶</b>Claude 從這個專案的對話中記下的重點，點「檢視」可以查看或修改。</div>
+            <div><b>已排程</b>設定在固定時間自動執行的任務，例如每週一整理一次週報。</div>
+            <div><b>資料夾</b>連結電腦上的資料夾，讓 Claude 讀取裡面的檔案；部分版本才有這一項。</div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </article>
 
@@ -1202,14 +1244,6 @@ details.ext p { margin: 8px 0 2px; font-size: 14.5px; line-height: 1.7; color: v
         cap: "「指示」寫下固定的要求，例如讀者是誰、週報分成哪三段。" },
       { h: "任務對話", t: "提出這次的需求，提供本次要處理的資料。", img: "img/p6a-3-chat.jpg",
         cap: "在專案裡開對話，只貼這週的數字；Claude 會先讀取專案資料。" }
-    ],
-    shots6b: [
-      { h: "查看內容", t: "在對話之外單獨打開，不必在聊天紀錄裡翻找。", img: "img/p6b-1-view.jpg",
-        cap: "左邊是對話，右邊單獨打開週報，可以一邊看一邊討論。" },
-      { h: "持續修改", t: "內容需要調整時，可以在同一份成果上繼續修改。", img: "img/p6b-2-edit.jpg",
-        cap: "可以直接修改文字，或在對話中請 Claude 調整同一份週報。" },
-      { h: "分享成果", t: "依功能提供的方式分享或匯出，交給需要查看的人。", img: "img/p6b-3-share.jpg",
-        cap: "從「分享」設定誰可以查看，或匯出成其他格式。" }
     ]
   };
   var shotOn = {};
