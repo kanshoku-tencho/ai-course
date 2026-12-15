@@ -517,10 +517,6 @@ body { background: #e9dfcf; }
 .step-text .shot-tabs::before { content: "切換截圖"; width: 100%; font-size: 13px; color: var(--ink-500); }
 @media (max-width: 760px) { .steps-hint { margin-left: 0; } .canvas .shot { height: auto; } .shot img { width: 100%; height: auto; } }
 
-.ver-switch { margin: 10px 0 0; }
-.canvas #u5 .shot-wrap { margin-top: 12px; }
-.canvas #u5 .shot { height: 348px; }
-@media (max-width: 760px) { .canvas #u5 .shot { height: auto; } }
 .methods { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
 .methods:empty { display: none; }
 .method { text-align: left; display: flex; flex-direction: column; gap: 2px; background: var(--white); border: 2px solid var(--cream-200); border-radius: 14px; padding: 8px 14px; transition: border-color 200ms, background 200ms; }
@@ -709,7 +705,6 @@ body { background: #e9dfcf; }
   </header>
   <div class="stage">
     <div class="steps-row"><div class="steps" id="steps"></div></div>
-    <div class="steps-hint ver-switch" id="verSwitch"><span>你的左側選單有：</span></div>
     <div class="shot-wrap">
       <div class="shot-col"><div class="shot" id="shot"></div></div>
       <div class="step-text"><h3 id="stepTitle"></h3><p id="stepDesc"></p><div class="shot-tabs" id="shotTabs"></div><div class="methods" id="methods"></div><p class="step-tip" id="stepTip"></p><button class="btn" id="stepNext">下一步</button>
@@ -979,37 +974,24 @@ body { background: #e9dfcf; }
   /* ---------- 4. skill vs prompt ---------- */
   /* ---------- 5. install steps ---------- */
   var STEPS = [
-    { tab: "1 找到自訂", title: "找到「自訂」", desc: "在 Claude 左側選單點「自訂」，進入管理 Skill 的頁面。", imgs: [["img/s1.jpg", "Claude 左側選單，「自訂」位在最下方"]],
-      alt: { tab: "1 找到外掛程式", title: "找到「外掛程式」", desc: "如果左側選單沒有「自訂」，改點「外掛程式」，再切到頁面上方的「Skills」分頁，這裡就是管理 Skill 的地方。", imgs: [["img/s1-plugin.jpg", "Claude 左側選單，「外掛程式」位在最下方"]] } },
-    { tab: "2 選擇新增方式", title: "選擇新增 Skill 的方式", desc: "在 Skills 頁面右上角點「新增」，會出現三種新增 Skill 的方式：上傳 Skill、建立 Skill、使用 Claude 建立。下一步逐一介紹。", imgs: [["img/s2a.jpg", "「新增」選單，包含上傳 Skill、建立 Skill、使用 Claude 建立"]],
-      alt: { desc: "在「外掛程式」頁面右上角點「新增」，選單裡和 Skill 有關的是：上傳外掛程式、建立外掛程式、使用 Claude 建立。下一步逐一介紹。", imgs: [["img/s2-plugin-page.jpg", "外掛程式頁面，上方切到 Skills 分頁，右上角是「新增」"], ["img/s2-plugin-menu.jpg", "「新增」選單，包含上傳外掛程式、建立外掛程式、使用 Claude 建立"]], labels: ["外掛程式頁面", "新增選單"] } },
+    { tab: "1 找到外掛程式", title: "找到「外掛程式」", desc: "在 Claude 左側選單點「外掛程式」，再切到頁面上方的「Skills」分頁，這裡就是管理 Skill 的地方。", imgs: [["img/s1-plugin.jpg", "Claude 左側選單，「外掛程式」位在最下方"]] },
+    { tab: "2 選擇新增方式", title: "選擇新增 Skill 的方式", desc: "在「外掛程式」頁面右上角點「新增」，選單裡和 Skill 有關的是：上傳外掛程式、建立外掛程式、使用 Claude 建立。下一步逐一介紹。", imgs: [["img/s2-plugin-page.jpg", "外掛程式頁面，上方切到 Skills 分頁，右上角是「新增」"], ["img/s2-plugin-menu.jpg", "「新增」選單，包含上傳外掛程式、建立外掛程式、使用 Claude 建立"]], labels: ["外掛程式頁面", "新增選單"] },
     { tab: "3 三種建立方式", title: "認識三種建立方式", desc: "", methods: [
-      { n: "方式一：上傳 Skill", d: "把現成的 Skill 檔案拖進虛線框，或點一下選擇檔案，再按「上傳」。可以上傳 .zip、.skill 或 .md 檔。主題發想工具用這個方式安裝。", img: "img/s2b.jpg", alt: "上傳 Skill 頁面，中間是放置檔案的虛線框" },
-      { n: "方式二：建立 Skill", d: "自己填寫名稱、描述和內容，例如工作步驟、規則與成果要求。", img: "img/s3a.jpg", alt: "建立 Skill 視窗，可填寫名稱、描述和內容" },
+      { n: "方式一：上傳外掛程式", d: "把現成的 Skill 檔案拖進虛線框，或點一下選擇檔案，再按「上傳」。Skill 可以上傳 .skill、.zip 或 .md 檔。主題發想工具用這個方式安裝。", img: "img/s2b.jpg", alt: "上傳外掛程式頁面，中間是放置外掛程式或 Skill 檔案的虛線框" },
+      { n: "方式二：建立外掛程式", d: "自己填寫名稱和描述，再在 SKILL.md 寫下內容，例如工作步驟、規則與成果要求。", img: "img/s3a.jpg", alt: "建立外掛程式視窗，上方填名稱和描述，下方編輯 SKILL.md 內容" },
       { n: "方式三：使用 Claude 建立", d: "在對話中請 Claude 協助，它會先問你這個 Skill 要做什麼，再一起整理出來。", img: "img/s3b.jpg", alt: "使用 Claude 建立，對話框中已帶入建立 Skill 的請求" }
-    ],
-      alt: { tip: "你的選單如果是「外掛程式」，這三個選項會叫做「上傳外掛程式」「建立外掛程式」「使用 Claude 建立」，對應上面三種方式。" } },
+    ] },
     { tab: "4 開始使用", title: "在對話中按「/」叫出 Skill", desc: "開啟新對話，在輸入框輸入「/」，清單會列出已安裝的 Skill。選擇 kanshoku-topic-ideation（主題發想工具）就能開始。", tip: "也可以直接輸入「幫我發想專案主題」，Claude 會判斷是否使用這個 Skill。", imgs: [["img/s4.jpg", "輸入「/」後出現的清單，游標停在 kanshoku-topic-ideation"]] }
   ];
-  var cur = 0, seen = { 0: true }, shotIdx = 0, ver = "custom";
-  var VERS = [["custom", "自訂"], ["plugin", "外掛程式"]];
+  var cur = 0, seen = { 0: true }, shotIdx = 0;
   function renderSteps() {
     var s = document.getElementById("steps"); s.innerHTML = "";
     STEPS.forEach(function (st, i) {
-      var b = el("button", "step" + (i === cur ? " on" : "") + (seen[i] ? " seen" : ""), (ver === "plugin" && st.alt && st.alt.tab) || st.tab);
+      var b = el("button", "step" + (i === cur ? " on" : "") + (seen[i] ? " seen" : ""), st.tab);
       b.addEventListener("click", function () { cur = i; seen[i] = true; shotIdx = 0; renderSteps(); });
       s.appendChild(b);
     });
-    var vs = document.getElementById("verSwitch");
-    vs.querySelectorAll("button").forEach(function (b) { b.remove(); });
-    VERS.forEach(function (v) {
-      var vb = el("button", "shot-tab" + (ver === v[0] ? " on" : ""), v[1]);
-      vb.setAttribute("aria-pressed", ver === v[0] ? "true" : "false");
-      vb.addEventListener("click", function () { ver = v[0]; shotIdx = 0; renderSteps(); });
-      vs.appendChild(vb);
-    });
-    var base = STEPS[cur], shot = document.getElementById("shot");
-    var st = Object.assign({}, base, ver === "plugin" ? base.alt || {} : {});
+    var st = STEPS[cur], shot = document.getElementById("shot");
     var pics = st.methods ? st.methods.map(function (m) { return [m.img, m.alt]; }) : st.imgs;
     if (shotIdx >= pics.length) shotIdx = 0;
     shot.innerHTML = "";
@@ -1095,7 +1077,7 @@ body { background: #e9dfcf; }
       if (n === 2) { judged = {}; show("take2", false); renderJudge(); }
       if (n === 3) { placed = {}; lastPlaced = null; toast("", ""); show("take3", false); renderSort(); }
 
-      if (n === 5) { cur = 0; seen = { 0: true }; shotIdx = 0; ver = "custom"; renderSteps(); }
+      if (n === 5) { cur = 0; seen = { 0: true }; shotIdx = 0; renderSteps(); }
       if (n === 6) { qWrong = {}; qSolved = {}; renderQuiz(); }
     });
   });
