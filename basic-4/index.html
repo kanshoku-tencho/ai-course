@@ -1482,6 +1482,12 @@ details.ext p { margin: 8px 0 2px; font-size: 14.5px; line-height: 1.7; color: v
 .ff-f.ai small { display: block; font-size: 13px; line-height: 1.5; color: var(--navy-200); }
 @media (min-width: 761px) { #c3a .duo .box { display: flex; align-items: center; gap: 12px; } #c3a .duo .box h3 { flex: none; margin: 0; } #c3a .duo { grid-template-columns: minmax(0,1fr) minmax(0,1.14fr); } #c3a .duo .box p { font-size: 15px; } #c3c .takeaway { display: flex; align-items: baseline; gap: 16px; } #c3c .takeaway small { margin: 0; } }
 @media (max-width: 760px) { .ff-f .ai-tag { margin-left: 0; } .ai-s { flex-direction: column; align-items: stretch; text-align: center; gap: 2px; } .ai-s i { transform: rotate(90deg); } }
+/* same icons as c4c on the component pages */
+.h-ic i { --s: 42px; display: inline-block; position: relative; width: var(--s); height: var(--s); border-radius: 14px; margin-right: 12px; vertical-align: calc(.37em - var(--s) / 2); }
+.h-ic i.i { background: var(--navy); } .h-ic i.d { background: var(--green-600); } .h-ic i.a { background: var(--coral-600); }
+.h-ic svg { position: absolute; inset: 0; margin: auto; width: 23px; height: 23px; fill: none; stroke: var(--cream); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 760px) { .h-ic i { --s: 36px; border-radius: 12px; margin-right: 10px; } .h-ic small { display: block; margin: 0; } }
+.canvas #c1b .unit-title p { margin-top: 2px; }
 </style>
 </head>
 <body>
@@ -1715,7 +1721,7 @@ details.ext p { margin: 8px 0 2px; font-size: 14.5px; line-height: 1.7; color: v
 <article class="unit" id="c4d" data-c="4">
   <header class="unit-head">
     <div class="unit-meta"><span class="unit-num">04｜Wireframe</span><span class="unit-tag">觀念</span><span class="unit-done">已瀏覽</span><span class="unit-step">2 / 6</span></div>
-    <div class="unit-title"><h2>認識輸入元件 <small class="h-en" lang="en">Input</small></h2><p>元件是組成畫面的小單位。輸入元件讓使用者提供資料，依照資料的長短和類型來選擇。</p></div>
+    <div class="unit-title"><h2 class="h-ic"><i class="i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M14.500 4.500l4 4L9 18H5v-4Z"/></svg></i>認識輸入元件 <small class="h-en" lang="en">Input</small></h2><p>元件是組成畫面的小單位。輸入元件讓使用者提供資料，依照資料的長短和類型來選擇。</p></div>
   </header>
   <div class="stage">
     <p class="tip-line why"><b>為什麼要認識元件｜</b>知道元件的名稱和用途，畫草圖時比較容易選對元件，也能跟 AI 說清楚想要的畫面。</p>
@@ -1732,7 +1738,7 @@ details.ext p { margin: 8px 0 2px; font-size: 14.5px; line-height: 1.7; color: v
 <article class="unit" id="c4e" data-c="4">
   <header class="unit-head">
     <div class="unit-meta"><span class="unit-num">04｜Wireframe</span><span class="unit-tag">觀念</span><span class="unit-done">已瀏覽</span><span class="unit-step">3 / 6</span></div>
-    <div class="unit-title"><h2>認識動作元件 <small class="h-en" lang="en">Action</small></h2><p>動作元件讓使用者執行操作。最重要的動作要最明顯，其他動作可以低調一點。</p></div>
+    <div class="unit-title"><h2 class="h-ic"><i class="a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9l11 4-4.800 2.200L13 20Z"/><path d="M9 3v2.500M3 9h2.500M4.800 4.800l1.700 1.700"/></svg></i>認識動作元件 <small class="h-en" lang="en">Action</small></h2><p>動作元件讓使用者執行操作。最重要的動作要最明顯，其他動作可以低調一點。</p></div>
   </header>
   <div class="stage">
     <ul class="cpv" style="--n:5">
@@ -1748,7 +1754,7 @@ details.ext p { margin: 8px 0 2px; font-size: 14.5px; line-height: 1.7; color: v
 <article class="unit" id="c4f" data-c="4">
   <header class="unit-head">
     <div class="unit-meta"><span class="unit-num">04｜Wireframe</span><span class="unit-tag">觀念</span><span class="unit-done">已瀏覽</span><span class="unit-step">4 / 6</span></div>
-    <div class="unit-title"><h2>認識顯示元件 <small class="h-en" lang="en">Display</small></h2><p>顯示元件用來呈現資料。除了內容本身，也要讓使用者知道系統目前的狀況。</p></div>
+    <div class="unit-title"><h2 class="h-ic"><i class="d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12Z"/><circle cx="12" cy="12" r="2.800"/></svg></i>認識顯示元件 <small class="h-en" lang="en">Display</small></h2><p>顯示元件用來呈現資料。除了內容本身，也要讓使用者知道系統目前的狀況。</p></div>
   </header>
   <div class="stage">
     <div class="cpv-g">
